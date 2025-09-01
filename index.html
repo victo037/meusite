@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SMARTFIX - Minha Loja</title>
+  <meta name="description" content="Loja exemplo - produtos e vitrine." />
+  <style>
+    :root{
+      --accent: #67bf2c;
+      --accent-2:#71cbd5;
+      --bg:#f6f6f6;
+      --card:#ffffff;
+      --text:#040000;
+      --price:#1c7b36;
+      --radius:12px;
+      --maxw:1100px;
+      font-family: "Helvetica Neue", Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--maxw);margin:0 auto;padding:24px}
+    header{background:#040000;color:#fff;padding:18px 0}
+    .header-inner{display:flex;align-items:center;gap:16px;justify-content:space-between;max-width:var(--maxw);margin:0 auto;padding:0 16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{height:48px;width:48px;border-radius:8px;object-fit:cover}
+    .brand h1{font-size:20px;margin:0}
+    nav{display:flex;gap:12px;align-items:center}
+    nav a{color:#fff;padding:8px 10px;border-radius:8px;opacity:0.95}
+    .hero{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;padding:28px;border-radius:12px;margin:20px 16px}
+    .hero h2{margin:0 0 8px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:18px}
+    .card{background:var(--card);border-radius:var(--radius);padding:14px;box-shadow:0 6px 18px rgba(0,0,0,0.06);display:flex;flex-direction:column;align-items:center;text-align:center}
+    .card img{width:100%;height:200px;object-fit:cover;border-radius:10px}
+    .card h3{margin:10px 0 6px;font-size:16px}
+    .price{color:var(--price);font-weight:700;font-size:18px;margin-bottom:8px}
+    .btn{display:inline-block;padding:10px 16px;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;cursor:pointer;border:0}
+    .btn.secondary{background:transparent;border:2px solid var(--accent);color:var(--accent);font-weight:700}
+    footer{background:#222;color:#fff;padding:20px;text-align:center;margin-top:26px;border-top:4px solid rgba(255,255,255,0.03)}
+    .cartbar{position:fixed;right:18px;bottom:18px;background:var(--card);padding:12px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.12);display:flex;gap:10px;align-items:center;cursor:pointer}
+    .cart-count{background:var(--accent);color:#fff;padding:6px 8px;border-radius:999px;font-weight:700}
+    .modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.45);z-index:999}
+    .modal.show{display:flex}
+    .modal-box{background:var(--card);width:94%;max-width:720px;border-radius:12px;padding:18px}
+    .cart-list{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+    .cart-item{display:flex;gap:12px;align-items:center}
+    .cart-item img{width:64px;height:64px;object-fit:cover;border-radius:8px}
+    .cart-item .meta{flex:1}
+    .row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+    @media (min-width:900px){
+      .hero{padding:36px}
+      .header-inner{padding:0 24px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <img src="https://via.placeholder.com/120x120.png?text=Logo" alt="Logo da loja">
+        <div>
+          <h1>SMARTFIX</h1>
+          <div style="font-size:13px;opacity:0.9">Consertos e acessórios - Loja Exemplo</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#">Início</a>
+        <a href="#">Produtos</a>
+        <a href="#">Contato</a>
+        <a href="#" id="openCartMobile" style="display:none">Carrinho</a>
+      </nav>
+    </div>
+  </header>
+  <div class="hero container">
+    <h2>Bem-vindo à SMARTFIX</h2>
+    <p style="margin:6px 0 0">Aqui é a sua vitrine. Substitua imagens e preços com seus produtos reais.</p>
+  </div>
+  <main class="container">
+    <section id="produtos" class="grid"></section>
+  </main>
+  <div class="cartbar" id="cartBtn" title="Abrir carrinho">
+    <div style="font-weight:700">Carrinho</div>
+    <div class="cart-count" id="cartCount">0</div>
+  </div>
+  <div id="modal" class="modal" aria-hidden="true">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 style="margin:0">Seu carrinho</h3>
+        <div style="display:flex;gap:8px">
+          <button class="btn secondary" id="closeModal">Continuar comprando</button>
+        </div>
+      </div>
+      <div id="cartItems" class="cart-list"></div>
+      <div class="row" style="margin-top:12px">
+        <div style="font-weight:700">Total:</div>
+        <div id="cartTotal">R$ 0,00</div>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:8px;justify-content:flex-end">
+        <a id="checkoutBtn" class="btn" href="#" target="_blank">Finalizar (simulado)</a>
+      </div>
+    </div>
+  </div>
+  <footer>
+    © <span id="ano"></span> SMARTFIX • Criado por você
+  </footer>
+  <script>
+    const PRODUCTS = [
+      {id: 'p1', title: 'Carregador USB-C 20W', price: 4990, img: 'https://via.placeholder.com/600x600.png?text=Carregador', desc: 'Rápido e compacto'},
+      {id: 'p2', title: 'Bateria de bancada 10.000mAh', price: 12990, img: 'https://via.placeholder.com/600x600.png?text=Bateria', desc: 'Perfeita pra testes'},
+      {id: 'p3', title: 'Kit solda básico', price: 7990, img: 'https://via.placeholder.com/600x600.png?text=Kit+Solda', desc: 'Ferro + suporte + estanho'}
+    ];
+    function formatPrice(cents){ return 'R$ ' + (cents/100).toFixed(2).replace('.',','); }
+    const produtosEl = document.getElementById('produtos');
+    PRODUCTS.forEach(p=>{
+      const div = document.createElement('article');
+      div.className = 'card';
+      div.innerHTML = `
+        <img loading="lazy" src="${p.img}" alt="${p.title}">
+        <h3>${p.title}</h3>
+        <div style="font-size:13px;color:#666;margin-bottom:8px">${p.desc||''}</div>
+        <div class="price">${formatPrice(p.price)}</div>
+        <div style="display:flex;gap:8px;justify-content:center;width:100%;margin-top:auto">
+          <button class="btn" data-add="${p.id}">Adicionar</button>
+        </div>
+      `;
+      produtosEl.appendChild(div);
+    });
+    const CART_KEY = 'meu_carrinho_smartfix_v1';
+    function loadCart(){ try {return JSON.parse(localStorage.getItem(CART_KEY))||{};}catch(e){return{}}}
+    function saveCart(c){ localStorage.setItem(CART_KEY, JSON.stringify(c)); }
+    function cartCount(c){ return Object.values(c).reduce((s,q)=>s+q,0); }
+    function cartTotal(c){ let t=0; for(const id in c){ const p=PRODUCTS.find(x=>x.id===id); if(p) t+=p.price*c[id]; } return t; }
+    const cartCountEl=document.getElementById('cartCount');
+    const cartBtn=document.getElementById('cartBtn');
+    const modal=document.getElementById('modal');
+    const cartItemsEl=document.getElementById('cartItems');
+    const cartTotalEl=document.getElementById('cartTotal');
+    const closeModalBtn=document.getElementById('closeModal');
+    const checkoutBtn=document.getElementById('checkoutBtn');
+    function updateCartUI(){
+      const cart=loadCart();
+      cartCountEl.textContent=cartCount(cart);
+      cartItemsEl.innerHTML='';
+      if(Object.keys(cart).length===0){
+        cartItemsEl.innerHTML='<div style="opacity:0.8">Carrinho vazio.</div>';
+      } else {
+        for(const id in cart){
+          const prod=PRODUCTS.find(p=>p.id===id);
+          if(!prod) continue;
+          const qty=cart[id];
+          const item=document.createElement('div');
+          item.className='cart-item';
+          item.innerHTML=`
+            <img src="${prod.img}" alt="${prod.title}">
+            <div class="meta">
+              <div style="font-weight:700">${prod.title}</div>
+              <div style="font-size:13px;color:#666">Qtd: ${qty} • ${formatPrice(prod.price)}</div>
+            </div>
+          `;
+          cartItemsEl.appendChild(item);
+        }
+      }
+      cartTotalEl.textContent=formatPrice(cartTotal(cart));
+    }
+    updateCartUI();
+    document.addEventListener('click', e=>{
+      const add=e.target.closest('[data-add]');
+      if(add){
+        const id=add.getAttribute('data-add');
+        const cart=loadCart();
+        cart[id]=(cart[id]||0)+1;
+        saveCart(cart); updateCartUI();
+      }
+    });
+    cartBtn.addEventListener('click', ()=> modal.classList.add('show'));
+    closeModalBtn.addEventListener('click', ()=> modal.classList.remove('show'));
+    modal.addEventListener('click', ev=>{ if(ev.target===modal) modal.classList.remove('show') });
+    document.getElementById('ano').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
